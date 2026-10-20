@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Air India Flight Booking</title>
+
+    <!-- Connect our CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-circle">✈</div>
+
+            <div>
+                <h2>AIR INDIA</h2>
+                <span>FLIGHT BOOKING</span>
+            </div>
+
+        </div>
+            
+
+        <nav>
+            <a href="/" class="active">Home</a>
+            <a href="{{ url_for('home') }}#flight-search">Flights</a>   
+            <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+            <a href="{{ url_for('about') }}">About</a>
+            {% if session.get("user_id") %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="register-btn">
+                Register
+            </a>
+            {% endif %}
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="small-title">
+                    YOUR JOURNEY BEGINS HERE
+                </p>
+
+                <h1>
+                    Book Your Journey
+                </h1>
+
+                <p class="description">
+                    Discover India and beyond with warm hospitality,
+                    thoughtful service and seamless travel.
+                </p>
+
+
+                <!-- ================= SEARCH BOX ================= -->
+                <div class="search-box">
+
+                    <!-- Round trip / One way -->
+                    <div class="trip-type">
+
+                        <label>
+                            <input type="radio" name="trip" checked>
+
+                            Round Trip
+                        </label>
+
+                        <label>
+                            <input type="radio" name="trip">
+
+                            One Way
+                        </label>
+
+                    </div>
+
+
+                    <!-- Search fields -->
+                    <!-- <div class="search-fields"> -->
+
+                    <form id="flight-search" action="/flights" method="GET" class="search-fields">
+
+                        <!-- FROM -->
+                        <div class="field">
+
+                            <label>
+                                From
+                            </label>
+
+                            <!-- <input type="text" placeholder="Delhi (DEL)"> -->
+                            <input type="text" name="from" placeholder="Delhi (DEL)" required>
+
+                        </div>
+
+
+                        <!-- TO -->
+                        <div class="field">
+
+                            <label>
+                                To
+                            </label>
+
+                            <!-- <input type="text" placeholder="Mumbai (BOM)"> -->
+                            <input type="text" name="to" placeholder="Mumbai (BOM)" required>
+
+                        </div>
+
+
+                        <!-- DATE -->
+                        <div class="field">
+
+                            <label>
+                                Departure
+                            </label>
+
+                            <!-- <input type="date"> -->
+                            <input type="date" name="date" required>
+                        </div>
+
+
+                        <!-- PASSENGERS -->
+                        <div class="field passenger-field">
+
+                            <label>
+                                Passengers
+                            </label>
+
+                            <div class="passenger-control">
+
+                                <button type="button" id="minus-btn">
+                                    −
+                                </button>
+
+                                <span id="passenger-count">
+                                    1
+                                </span>
+
+                                <button type="button" id="plus-btn">
+                                    +
+                                </button>
+
+                                <input type="hidden" id="passenger-input" name="passengers" value="1">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SEARCH BUTTON -->
+                        <!-- <button class="search-btn" type="button"> -->
+                        <button class="search-btn" type="submit"> 🔍 Search Flights</button>
+
+                        <!-- </button> -->
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // Find the three elements from our HTML
+        const minusButton = document.getElementById("minus-btn");
+        const plusButton = document.getElementById("plus-btn");
+        const passengerCount = document.getElementById("passenger-count");
+        const passengerInput = document.getElementById("passenger-input");
+
+
+        // Starting number of passengers
+        let count = 1;
+
+
+
+        // When + is clicked
+        plusButton.addEventListener("click", function () {
+
+            if (count < 9) {
+                count = count + 1;
+                passengerCount.textContent = count;
+                passengerInput.value = count;
+            }
+
+        });
+
+
+        // When - is clicked
+        minusButton.addEventListener("click", function () {
+
+            if (count > 1) {
+                count = count - 1;
+                passengerCount.textContent = count;
+                passengerInput.value = count;
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

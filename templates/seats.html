@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Select Seats</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .seat-page {
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .seat {
+            padding: 15px 8px;
+            border: 1px solid #999;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .seat:hover {
+            background: #eee;
+        }
+
+        .seat.selected {
+            background: #b0003a;
+            color: white;
+        }
+
+        .seat.booked {
+            background: #999;
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .continue-btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #b0003a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .continue-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .selected-info {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="seat-page">
+
+        <h1>Select Your Seats</h1>
+
+        <p>
+            Flight:
+            <strong>{{ flight.flight_number }}</strong>
+            |
+            {{ flight.source }} → {{ flight.destination }}
+        </p>
+
+        <p>
+            Passengers:
+            <strong>{{ passengers }}</strong>
+        </p>
+
+        <div class="selected-info">
+            Selected Seats:
+            <span id="selected-count">0</span>
+            /
+            {{ passengers }}
+        </div>
+
+        <div class="seat-grid">
+
+            {% for seat in seats %}
+
+            {% if seat.status == "Available" %}
+
+            <button type="button" class="seat" data-seat="{{ seat.seat_number }}">
+                {{ seat.seat_number }}
+            </button>
+
+            {% else %}
+
+            <button type="button" class="seat booked" disabled>
+                {{ seat.seat_number }}
+            </button>
+
+            {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <form id="seat-form" action="/passenger-details" method="GET">
+
+            <input type="hidden" name="flight_id" value="{{ flight.flight_id }}">
+            <input type="hidden" name="passengers" value="{{ passengers }}">
+            <input type="hidden" name="selected_seats" id="selected-seats">
+
+            <button type="submit" id="continue-btn" class="continue-btn" disabled>
+                Continue
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+        const seats = document.querySelectorAll(".seat:not(.booked)");
+        const selectedCount = document.getElementById("selected-count");
+        const continueButton = document.getElementById("continue-btn");
+
+        const passengers = Number("{{ passengers }}");
+
+        let selectedSeats = [];
+
+        seats.forEach(seat => {
+
+            seat.addEventListener("click", () => {
+
+                const seatNumber = seat.dataset.seat;
+
+                if (seat.classList.contains("selected")) {
+
+                    seat.classList.remove("selected");
+
+                    selectedSeats = selectedSeats.filter(
+                        s => s !== seatNumber
+                    );
+
+                } else {
+
+                    if (selectedSeats.length >= passengers) {
+                        alert("You can select only " + passengers + " seat(s).");
+                        return;
+                    }
+
+                    seat.classList.add("selected");
+
+                    selectedSeats.push(seatNumber);
+                }
+
+                selectedCount.textContent = selectedSeats.length;
+
+                continueButton.disabled =
+                    selectedSeats.length !== passengers;
+            });
+
+        });
+
+
+        const seatForm = document.getElementById("seat-form");
+        const selectedSeatsInput = document.getElementById("selected-seats");
+
+        seatForm.addEventListener("submit", (event) => {
+
+            if (selectedSeats.length !== passengers) {
+                event.preventDefault();
+
+                alert(
+                    "Please select exactly " +
+                    passengers +
+                    " seat(s)."
+                );
+
+                return;
+            }
+
+            selectedSeatsInput.value = selectedSeats.join(",");
+        });
+
+    </script>
+
+</body>
+
+</html>

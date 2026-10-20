@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="confirmation-page">
+
+        <div class="seat-page">
+
+            <h1>Booking Confirmed! 🎉</h1>
+
+            <h2>Thank you for booking with Air India</h2>
+
+            <hr>
+
+            <p>
+                <strong>Booking ID:</strong>
+                {{ booking_id }}
+            </p>
+
+            <p>
+                <strong>Flight:</strong>
+                {{ flight.flight_number }}
+            </p>
+
+            <p>
+                <strong>Route:</strong>
+                {{ flight.source }} → {{ flight.destination }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ flight.date }}
+            </p>
+
+            <p>
+                <strong>Selected Seats:</strong>
+                {{ selected_seats | join(", ") }}
+            </p>
+
+            <p>
+                <strong>Payment:</strong>
+                {{ payment_method }}
+            </p>
+
+            <h2>
+                Total Paid: ₹{{ "%.2f"|format(total_amount) }}
+            </h2>
+
+            <hr>
+
+            <h2>✅ Your booking is confirmed.</h2>
+            <div class="ticket-actions">
+                <button type="button" onclick="window.print()">
+                    Print / Save E-ticket
+                </button>
+
+                <a href="{{ url_for('my_bookings') }}">View My Bookings</a>
+                <a href="{{ url_for('home') }}">Back to Home</a>
+            </div>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

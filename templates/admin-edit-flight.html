@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Flight - Air India</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-form-body">
+    <div class="admin-form-page">
+        <div class="admin-form-card">
+            <h1>Edit Flight</h1>
+            <h2>{{ flight.flight_number }}</h2>
+            <a href="{{ url_for('admin_update_flight') }}" class="admin-back-btn">
+                ← Back to Flight List
+            </a>
+            <form method="POST" action="{{ url_for('admin_edit_flight', flight_id=flight.flight_id) }}">
+
+                <p>Flight Number<br>
+                    <input name="flight_number" value="{{ flight.flight_number }}" required>
+                </p>
+
+                <p>From<br>
+                    <input name="source" value="{{ flight.source }}" required>
+                </p>
+
+                <p>To<br>
+                    <input name="destination" value="{{ flight.destination }}" required>
+                </p>
+
+                <p>Date<br>
+                    <input type="date" name="date" value="{{ flight.date }}" required>
+                </p>
+
+                <p>Departure Time<br>
+                    <input type="time" name="departure_time" value="{{ flight.departure_time }}" required>
+                </p>
+
+                <p>Arrival Time<br>
+                    <input type="time" name="arrival_time" value="{{ flight.arrival_time }}" required>
+                </p>
+
+                <p>Price (₹)<br>
+                    <input type="number" name="price" value="{{ flight.price }}" min="0" step="0.01" required>
+                </p>
+
+                <button type="submit" class="continue-btn">
+                    Save Changes
+                </button>
+            </form>
+
+            <!-- <p><a href="{{ url_for('admin_update_flight') }}">Back to Flight List</a></p> -->
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Admin Dashboard - Air India</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+
+<body class="admin-dashboard-body">
+    <div class="admin-dashboard-page">
+        <div class="admin-dashboard-card">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Welcome, <strong>{{ admin_name }}</strong>!
+            </p>
+
+            <div class="booking-card">
+
+                <h2>Flight Management</h2>
+
+                <p>
+                    Add, update and remove flight schedules.
+                </p>
+
+                <a href="/admin/add-flight" class="continue-btn">
+                    Add Flight
+                </a>
+                <a href="/admin/update-flight" class="continue-btn">
+                    Update Flight
+                </a>
+
+
+                <a href="/admin/delete-flight" class="continue-btn">
+                    Delete Flight
+                </a>
+
+            </div>
+
+
+            <div class="booking-card">
+
+                <h2>Booking Management</h2>
+
+                <p>
+                    View passenger bookings.
+                </p>
+
+                <a href="{{ url_for('admin_view_bookings') }}" class="continue-btn">
+                    View Bookings
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

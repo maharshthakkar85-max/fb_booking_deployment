@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Air India</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+
+<body class="auth-body">
+    <div class="auth-page">
+        <div class="auth-card">
+
+            <div class="seat-page">
+
+                <h1>Login</h1>
+                {% if error %}
+                <p class="auth-error">{{ error }}</p>
+                {% endif %}
+
+                <form action="/login" method="POST">
+
+                    <label>Email</label>
+                    <br>
+
+                    <input type="email" name="email" required>
+
+                    <br><br>
+
+                    <label>Password</label>
+                    <br>
+
+                    <input type="password" name="password" required>
+
+                    <br><br>
+
+                    <button type="submit" class="continue-btn">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <p>
+                    Don't have an account?
+                    <a href="/register">Register</a>
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

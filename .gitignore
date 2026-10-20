@@ -1,0 +1,22 @@
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Private credentials
+.env
+.env.*
+!.env.example
+
+# Database backups: keep private
+air_india_booking_backup.sql
+
+# Test and debug files
+.pytest_cache/
+.coverage
+htmlcov/
+*.log

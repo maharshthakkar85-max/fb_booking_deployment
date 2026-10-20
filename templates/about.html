@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Air India Flight Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="about-page">
+        <div class="about-card">
+            <div class="about-logo">✈ AIR INDIA</div>
+
+            <h1>About Air India Flight Booking</h1>
+
+            <p class="about-subtitle">
+                Your journey begins here.
+            </p>
+
+            <p>
+                Welcome to our Air India Flight Booking System, a web-based
+                application designed to make flight booking simple and convenient.
+            </p>
+
+            <h2>What Can You Do?</h2>
+
+            <ul>
+                <li>Search for available flights.</li>
+                <li>Select your preferred seats.</li>
+                <li>Enter passenger details.</li>
+                <li>Choose a payment method.</li>
+                <li>View and print your e-ticket.</li>
+                <li>View or cancel your bookings.</li>
+            </ul>
+
+            <h2>Our Project</h2>
+
+            <p>
+                This project demonstrates the development of a flight booking
+                website using HTML, CSS, JavaScript, Python Flask, and MySQL.
+            </p>
+
+            <a href="{{ url_for('home') }}" class="back-home-btn">
+                ← Back to Home
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

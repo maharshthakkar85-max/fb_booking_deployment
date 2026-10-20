@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Flight - Air India</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-form-body">
+    <div class="admin-form-page">
+        <div class="admin-form-card">
+            <h1>Add Flight</h1>
+            <a href="{{ url_for('admin_dashboard') }}" class="admin-back-btn">
+    ← Back to Dashboard
+</a>
+
+            <form action="/admin/add-flight" method="POST">
+
+                <label>Flight Number</label><br>
+                <input type="text" name="flight_number" required>
+
+                <br><br>
+
+                <label>From</label><br>
+                <input type="text" name="source" required>
+
+                <br><br>
+
+                <label>To</label><br>
+                <input type="text" name="destination" required>
+
+                <br><br>
+
+                <label>Date</label><br>
+                <input type="date" name="date" required>
+
+                <br><br>
+
+                <label>Departure Time</label><br>
+                <input type="time" name="departure_time" required>
+
+                <br><br>
+
+                <label>Arrival Time</label><br>
+                <input type="time" name="arrival_time" required>
+
+                <br><br>
+
+                <label>Price</label><br>
+                <input type="number" name="price" step="0.01" required>
+
+                <br><br>
+
+                <button type="submit" class="continue-btn">
+                    Save Flight
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

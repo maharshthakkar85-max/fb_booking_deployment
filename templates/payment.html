@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="payment-page">
+
+    <h1>Payment</h1>
+
+    <h2>Flight Summary</h2>
+
+    <p>
+        <strong>{{ flight.flight_number }}</strong>
+    </p>
+
+    <p>
+        {{ flight.source }} → {{ flight.destination }}
+    </p>
+
+    <p>
+        Date: {{ flight.date }}
+    </p>
+
+    <p>
+        Passengers: {{ passengers }}
+    </p>
+
+    <p>
+        Selected Seats:
+        <strong>{{ selected_seats | join(", ") }}</strong>
+    </p>
+
+    <hr>
+
+    <h2>Passenger Summary</h2>
+
+    {% for passenger in passenger_data %}
+
+        <p>
+            Passenger {{ loop.index }}:
+            {{ passenger.name }}
+            |   
+            Seat: {{ passenger.seat }}
+        </p>
+
+    {% endfor %}
+
+    <hr>
+
+    <h2>Total Amount</h2>
+
+    <h1>₹{{ "%.2f"|format(total_amount) }}</h1>
+
+
+    <h2>Payment Method</h2>
+
+    <form action="/process-payment" method="POST">
+
+        <input type="hidden"
+               name="flight_id"
+               value="{{ flight.flight_id }}">
+
+        <input type="hidden"
+               name="passengers"
+               value="{{ passengers }}">
+
+        <input type="hidden"
+               name="selected_seats"
+               value="{{ selected_seats | join(',') }}">
+
+        <input type="hidden"
+               name="total_amount"
+               value="{{ total_amount }}">
+
+
+        {% for passenger in passenger_data %}
+
+            <input type="hidden"
+                   name="name_{{ loop.index0 }}"
+                   value="{{ passenger.name }}">
+
+            <input type="hidden"
+                   name="age_{{ loop.index0 }}"
+                   value="{{ passenger.age }}">
+
+            <input type="hidden"
+                   name="gender_{{ loop.index0 }}"
+                   value="{{ passenger.gender }}">
+
+            <input type="hidden"
+                   name="passport_{{ loop.index0 }}"
+                   value="{{ passenger.passport }}">
+
+        {% endfor %}
+
+
+        <label>
+            <input
+                type="radio"    
+                name="payment_method"
+                value="Card"
+                required>
+            Credit / Debit Card
+        </label>
+
+        <br><br>
+
+        <label>
+            <input
+                type="radio"
+                name="payment_method"
+                value="UPI">
+            UPI
+        </label>
+
+        <br><br>
+
+        <label>
+            <input
+                type="radio"
+                name="payment_method"
+                value="Net Banking">
+            Net Banking
+        </label>
+
+
+        
+        <br><br>
+
+        <button
+            type="submit"
+            class="continue-btn">
+
+            Pay ₹{{ "%.2f"|format(total_amount) }}
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

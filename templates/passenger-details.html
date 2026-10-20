@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Passenger Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="passenger-page">
+
+    <h1>Passenger Details</h1>
+
+    <p>
+        Flight:
+        <strong>{{ flight.flight_number }}</strong>
+        |
+        {{ flight.source }} → {{ flight.destination }}
+    </p>
+
+    <p>
+        Selected Seats:
+        <strong>{{ selected_seats | join(", ") }}</strong>
+    </p>
+
+    <form action="/payment" method="POST">
+
+        <!-- Booking information -->
+        <input type="hidden"
+               name="flight_id"
+               value="{{ flight.flight_id }}">
+
+        <input type="hidden"
+               name="passengers"
+               value="{{ passengers }}">
+
+        <input type="hidden"
+               name="selected_seats"
+               value="{{ selected_seats | join(',') }}">
+
+
+        {% for i in range(passengers) %}
+
+            <hr>
+
+            <h2>Passenger {{ i + 1 }}</h2>
+
+            <label>Name</label>
+            <br>
+
+            <input
+                type="text"
+                name="name_{{ i }}"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Age</label>
+            <br>
+
+            <input
+                type="number"
+                name="age_{{ i }}"
+                min="1"
+                max="120"
+                required
+            >
+
+            <br><br>
+
+
+            <label>Gender</label>
+            <br>
+
+            <select
+                name="gender_{{ i }}"
+                required
+            >
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <br><br>
+
+
+            <label>Passport Number</label>
+            <br>
+
+            <input
+                type="text"
+                name="passport_{{ i }}"
+                required
+            >
+
+        {% endfor %}
+
+
+        <br><br>
+
+        <button
+            type="submit"
+            class="continue-btn">
+
+            Proceed to Payment
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

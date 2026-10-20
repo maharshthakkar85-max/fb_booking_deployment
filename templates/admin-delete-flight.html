@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Flight - Air India</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-form-body">
+    <div class="admin-form-page">
+        <div class="admin-form-card">
+            <h1>Delete Flight</h1>
+            <a href="{{ url_for('admin_dashboard') }}" class="admin-back-btn">
+                ← Back to Admin Dashboard
+            </a>
+            <p>Search for a flight by its number or city.</p>
+            <form action="/admin/delete-flight" method="GET" class="delete-flight-search-form">
+                <input type="text" name="q" placeholder="Example: AI9999 or Mumbai" value="{{ search_term }}" required>
+                <button type="submit" class="continue-btn">
+                    Search Flights
+                </button>
+            </form>
+
+            {% if message %}
+            <p>{{ message }}</p>
+            {% endif %}
+
+            {% if search_term and not flights and not message %}
+            <p>No matching flights found.</p>
+            {% endif %}
+        </div>
+
+        {% for flight in flights %}
+        <div class="delete-flight-card">
+            <h2>{{ flight.flight_number }}</h2>
+            <p>
+                <strong>Route:</strong>
+                {{ flight.source }} → {{ flight.destination }}
+            </p>
+            <p><strong>Date:</strong> {{ flight.date }}</p>
+
+            <p><strong>Price:</strong> ₹{{ flight.price }}</p>
+
+            <p>
+                <strong>Existing bookings:</strong>
+                {{ flight.total_bookings }}
+            </p>
+
+            {% if flight.total_bookings > 0 %}
+
+            <p style="color: #b00020;">
+                Cannot delete — this flight has bookings.
+            </p>
+
+            {% else %}
+
+            <form action="/admin/delete-flight?q={{ search_term|urlencode }}" method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this flight?');">
+                <input type="hidden" name="flight_id" value="{{ flight.flight_id }}">
+                <input type="hidden" name="action" value="delete">
+
+                <button type="submit" class="continue-btn">
+                    Delete Flight
+                </button>
+            </form>
+
+
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    
+
+
+</body>
+
+</html>

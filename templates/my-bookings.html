@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings - Air India</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .bookings-page {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .booking-card h2 {
+            margin-top: 0;
+        }
+
+        .booking-info {
+            margin: 8px 0;
+        }
+
+        .passenger-box {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            margin-top: 80px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="bookings-page">
+
+        <h1>My Bookings</h1>
+        <a href="{{ url_for('home') }}" class="back-home-btn">
+            ← Back to Home
+        </a>
+
+        {% if bookings %}
+
+        {% for booking in bookings %}
+
+        <div class="booking-card">
+
+            <h2>
+                Booking #{{ booking.booking_id }}
+            </h2>
+
+            <p class="booking-info">
+                <strong>Flight:</strong>
+                {{ booking.flight_number }}
+            </p>
+
+            <p class="booking-info">
+                <strong>Route:</strong>
+                {{ booking.source }}
+                →
+                {{ booking.destination }}
+            </p>
+
+            <p class="booking-info">
+                <strong>Date:</strong>
+                {{ booking.date }}
+            </p>
+
+            <p class="booking-info">
+                <strong>Departure:</strong>
+                {{ booking.departure_time }}
+            </p>
+
+            <p class="booking-info">
+                <strong>Arrival:</strong>
+                {{ booking.arrival_time }}
+            </p>
+
+            <p class="booking-info">
+                <strong>Booking Date:</strong>
+                {{ booking.booking_date }}
+            </p>
+
+            <p class="booking-info">
+                <strong>Status:</strong>
+                <span class="status">
+                    {{ booking.status }}
+                </span>
+            </p>
+
+            <p class="booking-info">
+                <strong>Total:</strong>
+                ₹{{ "%.2f"|format(booking.total_amount) }}
+            </p>
+
+
+            <div class="passenger-box">
+
+                <strong>Passengers & Seats</strong>
+
+                {% for passenger in booking.passengers %}
+
+                <p>
+                    Passenger {{ loop.index }}:
+                    {{ passenger.name }}
+                    |
+                    Seat: {{ passenger.seat_number }}
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+            {% if booking.status == "Confirmed" %}
+
+            <form action="/cancel-booking/{{ booking.booking_id }}" method="POST"
+                onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                <button type="submit" class="continue-btn">
+
+                    Cancel Booking
+
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty-message">
+
+            <h2>No bookings found</h2>
+
+            <p>You have not booked any flights yet.</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
