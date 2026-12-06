@@ -1179,4 +1179,8 @@ def about():
     return render_template("about.html")    
 
 if __name__ == "__main__":
- app.run(debug=True)
+    app.run(
+        host=os.getenv("FLASK_HOST", "127.0.0.1"),
+        port=int(os.getenv("PORT", 5000)),
+        debug=False
+    )
